@@ -1,59 +1,119 @@
-## 🟢 User Authentication & Management (`user_pkg`)
+## 📚 User Authentication & Management Package (`user_pkg`)
 
-This package provides procedures for managing user accounts and authentication within the system. It includes login verification, account creation, role assignment, and deactivation logic. Passwords are hashed using SHA-256 and Base64 encoded in the Java frontend before being passed to the database.
+This package provides full user account management, authentication, and role-based access control utility functions and procedures. It uses soft deletion and session context to control security and access.
 
-### Stored Procedures:
+---
 
-#### `sp_login`
+### 📘 Functions
+
+#### `login`
 ```sql
-PROCEDURE sp_login(
-  p_username   IN VARCHAR2,
-  p_password   IN VARCHAR2,
-  p_result     OUT NUMBER
-)
+FUNCTION login (
+  p_username IN VARCHAR2,
+  p_password IN VARCHAR2
+) RETURN SYS_REFCURSOR;
 ```
-Verifies username and hashed password. On success, sets session context with the user ID.
+- Authenticates user credentials.
+- Sets session context using `DBMS_SESSION.SET_CONTEXT`.
+- Returns user ID, username, and role.
 
-#### `sp_create_user`
+---
+
+#### `get_role_permissions`
 ```sql
-PROCEDURE sp_create_user(
-  p_username   IN VARCHAR2,
-  p_password   IN VARCHAR2,
-  p_role_id    IN NUMBER
-)
+FUNCTION get_role_permissions (
+  p_role_id IN NUMBER
+) RETURN SYS_REFCURSOR;
 ```
-Creates a new user. Accepts SHA-256 Base64-encoded password string from frontend.
+- Returns a list of permitted table actions for the specified role.
 
-#### `sp_update_user_role`
+---
+
+#### `get_users`
 ```sql
-PROCEDURE sp_update_user_role(
-  p_user_id    IN NUMBER,
-  p_role_id    IN NUMBER
-)
+FUNCTION get_users RETURN SYS_REFCURSOR;
 ```
-Updates the role of an existing user.
+- Returns all active users sorted by ID.
 
-#### `sp_reset_password`
+---
+
+#### `get_user_roles`
 ```sql
-PROCEDURE sp_reset_password(
-  p_user_id        IN NUMBER,
-  p_new_password   IN VARCHAR2
-)
+FUNCTION get_user_roles RETURN SYS_REFCURSOR;
 ```
-Updates the user's password. The new password is expected to be pre-hashed in the frontend.
+- Returns all available roles from `user_role`.
 
-#### `sp_deactivate_user`
+---
+
+#### `get_user_by_username`
 ```sql
-PROCEDURE sp_deactivate_user(
-  p_user_id    IN NUMBER
-)
+FUNCTION get_user_by_username (
+  p_username IN VARCHAR2
+) RETURN SYS_REFCURSOR;
 ```
-Soft-deletes the user by setting their active flag to false.
+- Retrieves user details by case-insensitive match on username.
 
-#### `sp_set_user_context`
+---
+
+#### `get_user_by_id`
 ```sql
-PROCEDURE sp_set_user_context(
+FUNCTION get_user_by_id (
   p_user_id IN NUMBER
-)
+) RETURN SYS_REFCURSOR;
 ```
-Sets the application context for the current session, used for permission and audit triggers.
+- Retrieves a user record by ID.
+
+---
+
+### 🛠 Procedures
+
+#### `insert_user`
+```sql
+PROCEDURE insert_user (
+  p_username IN VARCHAR2,
+  p_password IN VARCHAR2,
+  p_role_id  IN NUMBER
+);
+```
+- Adds a new user with `is_active = 1`.
+
+---
+
+#### `update_user`
+```sql
+PROCEDURE update_user (
+  p_user_id  IN NUMBER,
+  p_username IN VARCHAR2,
+  p_role_id  IN NUMBER
+);
+```
+- Updates the username and role ID of an existing user.
+
+---
+
+#### `reset_password`
+```sql
+PROCEDURE reset_password (
+  p_user_id      IN NUMBER,
+  p_new_password IN VARCHAR2
+);
+```
+- Updates only the user's password.
+
+---
+
+#### `deactivate_user`
+```sql
+PROCEDURE deactivate_user (
+  p_user_id IN NUMBER
+);
+```
+- Performs a soft delete by setting `is_active = 0`.
+
+---
+
+### 📎 Notes
+
+- Password hashing is expected to be performed in the frontend.
+- The login function raises exceptions on invalid credentials or inactive accounts.
+- `DBMS_SESSION.SET_CONTEXT` is used to track the current session user.
