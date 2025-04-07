@@ -13,7 +13,7 @@ Welcome to the project documentation. This wiki provides a full overview of the 
 
 ---
 
-## 🟢 Backend Logic
+## 📌 Backend Logic
 
 - [Context Setup 🟢](./Context-Setup)
 - [User Authentication & Management 🟢](./User-Authentication-&-Management)
