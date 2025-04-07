@@ -15,11 +15,11 @@ Welcome to the project documentation. This wiki provides a full overview of the 
 
 ## 📌 Backend Logic
 
-- [Context Setup 🟢](./Context-Setup)
-- [User Authentication & Management 🟢](./User-Authentication-&-Management)
-- [RBAC Permission Triggers 🟢](./RBAC-Permission-Triggers)
-- [Audit Logging Triggers 🟢](./Audit-Logging-Triggers)
-- [Inventory Management Package 🟢](./Inventory-Package)
+- [Context Setup 📚](./Context-Setup)
+- [User Authentication & Management 📚](./User-Authentication-&-Management)
+- [RBAC Permission Triggers 📚](./RBAC-Permission-Triggers)
+- [Audit Logging Triggers 📚](./Audit-Logging-Triggers)
+- [Inventory Management Package 📚](./Inventory-Package)
 
 ---
 
