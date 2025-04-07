@@ -99,7 +99,7 @@ PROCEDURE sp_delete_inventory (
 
 # 🧪 PL/SQL Test Blocks for `inventory_pkg`
 
-This document includes anonymous PL/SQL blocks for testing procedures and functions in the `inventory_pkg` and `user_pkg` packages. Update parameter values as needed for your environment.
+This document includes anonymous PL/SQL blocks for testing procedures and functions in the `inventory_pkg` package. Update parameter values as needed for your environment.
 
 ---
 
