@@ -1,5 +1,5 @@
 
-## 🔑 Role-Based Access Control (RBAC) Triggers
+## 🟢 Role-Based Access Control (RBAC) Triggers
 
 These triggers enforce access control at the database level by checking if the current user has permission to perform a given action on a table. If the user lacks the necessary permission, an error is raised.
 
