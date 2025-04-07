@@ -1,5 +1,5 @@
 
-## 🔑 Context Setup
+## 🟢 Context Setup
 
 A custom application context `app_ctx` is defined to track the currently logged-in user within a session.
 
