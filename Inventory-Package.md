@@ -94,3 +94,60 @@ PROCEDURE sp_delete_inventory (
 - Soft delete enables historical tracking and audit compatibility.
 - Errors are silently ignored in all procedures (`WHEN OTHERS THEN NULL`).
 - Search is flexible and works across multiple fields.
+
+---
+
+# 🧪 PL/SQL Test Blocks for `inventory_pkg`
+
+This document includes anonymous PL/SQL blocks for testing procedures and functions in the `inventory_pkg` and `user_pkg` packages. Update parameter values as needed for your environment.
+
+---
+
+## 📦 inventory_pkg – Inventory Management
+
+### ➕ Add a new item
+```sql
+BEGIN
+  inventory_pkg.sp_create_inventory('Brake Pads', 50, 199.99);
+END;
+```
+
+### ✏️ Update item info
+```sql
+BEGIN
+  inventory_pkg.sp_update_inventory(1, 'Brake Pads - Premium', 100, 229.99);
+END;
+```
+
+### ❌ Soft delete item
+```sql
+BEGIN
+  inventory_pkg.sp_delete_inventory(1);
+END;
+```
+
+### 📋 Get all inventory
+```sql
+DECLARE
+  v_data inventory_table_type;
+BEGIN
+  v_data := inventory_pkg.fn_get_all_inventory;
+  FOR i IN 1 .. v_data.COUNT LOOP
+    DBMS_OUTPUT.PUT_LINE(v_data(i).item_name || ': ' || v_data(i).quantity);
+  END LOOP;
+END;
+```
+
+### 🔢 Count inventory items
+```sql
+DECLARE
+  v_count NUMBER;
+BEGIN
+  v_count := inventory_pkg.fn_get_inventory_count;
+  DBMS_OUTPUT.PUT_LINE('Total items: ' || v_count);
+END;
+```
+---
+
+📎 Notes:
+- Run `SET SERVEROUTPUT ON` in your SQL Developer or tool to see `DBMS_OUTPUT`.
