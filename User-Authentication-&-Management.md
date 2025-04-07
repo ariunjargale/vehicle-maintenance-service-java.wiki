@@ -122,7 +122,7 @@ PROCEDURE deactivate_user (
 
 # 🧪 PL/SQL Test Blocks for `user_pkg`
 
-This document includes anonymous PL/SQL blocks for testing procedures and functions in the `inventory_pkg` and `user_pkg` packages. Update parameter values as needed for your environment.
+This document includes anonymous PL/SQL blocks for testing procedures and functions in the `user_pkg` package. Update parameter values as needed for your environment.
 
 ## 📚 user_pkg – User Management
 
@@ -176,4 +176,5 @@ END;
 ---
 
 📎 Notes:
+- Replace `<hashed_password>` with the actual SHA-256 + Base64 encoded string generated in Java.
 - Run `SET SERVEROUTPUT ON` in your SQL Developer or tool to see `DBMS_OUTPUT`.
