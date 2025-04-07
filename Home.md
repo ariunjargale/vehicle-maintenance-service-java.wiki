@@ -23,12 +23,9 @@ Welcome to the project documentation. This wiki provides a full overview of the 
 
 ---
 
-## 🔧 Integration & Testing
+## 🔧 Integration
 
 - [Frontend Integration Guide](./Frontend-Integration-Guide)
-- [Anonymous Block Test Scripts](./Test-Scripts)
-- [Sample Data & Execution Order](./Sample-Data-&-Execution)
-- [Error & Exception Handling](./Exception-Handling)
 
 ---
 
