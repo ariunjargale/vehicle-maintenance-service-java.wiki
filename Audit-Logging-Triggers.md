@@ -1,5 +1,5 @@
 
-## 🔑 Audit Logging Triggers
+## 🟢 Audit Logging Triggers
 
 Audit triggers track changes made to critical tables and record metadata such as the action type, affected record, and user who performed the action. The information is stored in `AUDIT_LOG` and `AUDIT_LOG_DETAIL` tables.
 
