@@ -117,3 +117,63 @@ PROCEDURE deactivate_user (
 - Password hashing is expected to be performed in the frontend.
 - The login function raises exceptions on invalid credentials or inactive accounts.
 - `DBMS_SESSION.SET_CONTEXT` is used to track the current session user.
+
+---
+
+# 🧪 PL/SQL Test Blocks for `user_pkg`
+
+This document includes anonymous PL/SQL blocks for testing procedures and functions in the `inventory_pkg` and `user_pkg` packages. Update parameter values as needed for your environment.
+
+## 📚 user_pkg – User Management
+
+### ➕ Insert a new user
+```sql
+BEGIN
+  user_pkg.insert_user('john_doe', '<hashed_password>', 2);
+END;
+```
+
+### ✏️ Update user info
+```sql
+BEGIN
+  user_pkg.update_user(1, 'john_updated', 3);
+END;
+```
+
+### 🔒 Change password
+```sql
+BEGIN
+  user_pkg.reset_password(1, '<new_hashed_password>');
+END;
+```
+
+### ❌ Deactivate user
+```sql
+BEGIN
+  user_pkg.deactivate_user(1);
+END;
+```
+
+### 🔍 Get user by username
+```sql
+DECLARE
+  v_cursor SYS_REFCURSOR;
+BEGIN
+  v_cursor := user_pkg.get_user_by_username('john_doe');
+  -- Fetch results in client
+END;
+```
+
+### 🔓 Login
+```sql
+DECLARE
+  v_cursor SYS_REFCURSOR;
+BEGIN
+  v_cursor := user_pkg.login('john_doe', '<hashed_password>');
+END;
+```
+
+---
+
+📎 Notes:
+- Run `SET SERVEROUTPUT ON` in your SQL Developer or tool to see `DBMS_OUTPUT`.
