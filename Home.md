@@ -13,6 +13,7 @@ Welcome to the project documentation. This wiki provides a full overview of the 
 - [Database Schema & Tables](./Database-Schema)
 - [Normalization Explanation](./Normalization)
 - [Sequences & Constraints](./Sequences-&-Constraints)
+- [Design Rationale](./Design-Rationale)
 
 ---
 
