@@ -7,6 +7,7 @@ Welcome to the project documentation. This wiki provides a full overview of the 
 ## 📌 Database Design
 
 - [ER Diagram](./ER-Diagram)
+- [Use Case Diagram](./Use-Case-Diagram)
 - [Database Schema & Tables](./Database-Schema)
 - [Normalization Explanation](./Normalization)
 - [Sequences & Constraints](./Sequences-&-Constraints)
