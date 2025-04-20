@@ -8,6 +8,7 @@ Welcome to the project documentation. This wiki provides a full overview of the 
 
 - [ER Diagram](./ER-Diagram)
 - [Use Case Diagram](./Use-Case-Diagram)
+-[Class Diagram](./Class-Diagram)
 - [Database Schema & Tables](./Database-Schema)
 - [Normalization Explanation](./Normalization)
 - [Sequences & Constraints](./Sequences-&-Constraints)
